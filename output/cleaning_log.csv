@@ -1,0 +1,14 @@
+step,issue,records_affected,action
+Duplicates,Exact duplicate rows,120,Removed
+Duplicates,Repeated order_id with different values,0,Kept first occurrence
+Dates,Missing / unparseable order_date (5 mixed formats standardised to YYYY-MM-DD),30,Rows dropped (date cannot be inferred)
+Text,Missing customer_name (names also trimmed + Title Case),59,Filled with 'Unknown'
+Standardise,"City aliases (Madras, Bangalore, hyd, New Delhi...) + case/whitespace",865,Mapped to canonical names
+Standardise,Category spelling variants; missing category,60,Mapped to 5 canonical categories; missing -> 'Unknown'
+Standardise,Status case variants / invalid values,0,Title-cased; invalid -> 'Unknown'
+Validation,Invalid or missing email,219,Set to blank + flagged in email_valid
+Validation,"Phone numbers in mixed formats (+91-, spaces)",0,Standardised to 10 digits; invalid -> blank
+Numeric,Negative quantity (sign entry error),30,Converted to absolute value
+Outliers,Unit price > 5x category median (e.g. 999999),19,"Set to missing, then imputed"
+Missing values,Missing unit_price (incl. outliers above),109,Imputed with category median
+Missing values,Missing quantity,118,Imputed with overall median
